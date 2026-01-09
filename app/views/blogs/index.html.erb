@@ -1,0 +1,27 @@
+<%= link_to "Logout", logout_path, method: :delete %>
+
+<h1>
+  Blog Feed – <%= current_user.organization.name.titleize %>
+</h1>
+
+
+<%= link_to "New Blog", new_blog_path %>
+
+<hr>
+
+<% @blogs.each do |blog| %>
+  <h3><%= blog.title %></h3>
+  <p><%= blog.body %></p>
+
+  <div>
+    <% if blog.editable? %>
+      <%= link_to "Edit", edit_blog_path(blog) %>
+    <% end %>
+
+    <% if blog.deletable? %>
+      <%= button_to "Delete", blog_path(blog), method: :delete %>
+    <% end %>
+  </div>
+
+  <hr>
+<% end %>
